@@ -195,9 +195,6 @@
     "download": "Télécharger",
 
     "info": {
-      "gzdoom": {
-        "description": "GZDoom est un port axé sur les fonctionnalités pour tous les jeux du moteur Doom. Basé sur ZDoom, il ajoute un moteur de rendu OpenGL et de puissantes capacités de script."
-      },
       "eternity": {
         "description": "Eternity Engine est le port source avancé de Doom de Team Eternity. Il se veut un port polyvalent qui conserve la compatibilité de jeu avec ses origines tout en évoluant grâce à de puissantes fonctionnalités, comme de nouvelles façons de concevoir des niveaux et des possibilités de modding."
       },
@@ -217,7 +214,7 @@
         "description": "Zandronum est un port orienté multijoueur, basé sur Skulltag, pour Doom et Doom II d'id Software."
       },
       "uzdoom": {
-        "description": "UZDoom est un port axé sur les fonctionnalités pour tous les jeux du moteur Doom. Basé sur GZDoom, il ajoute un moteur de rendu avancé et de puissantes capacités de script."
+        "description": "UZDoom est un port axé sur les fonctionnalités pour tous les jeux du moteur Doom. Basé sur ZDoom, il ajoute un moteur de rendu avancé et de puissantes capacités de script."
       }
     }
   },

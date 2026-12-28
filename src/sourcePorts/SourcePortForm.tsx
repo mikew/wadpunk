@@ -129,6 +129,14 @@ const SourcePortForm = forwardRef<
           }
         >
           {knownSourcePorts.map((sourcePort) => {
+            // Keep an unlisted port selectable if it's what was saved.
+            if (
+              !sourcePort.is_listed
+              && sourcePort.id !== props.sourcePort.known_source_port_id
+            ) {
+              return null
+            }
+
             return (
               <MenuItem key={sourcePort.id} value={sourcePort.id}>
                 {sourcePort.name}

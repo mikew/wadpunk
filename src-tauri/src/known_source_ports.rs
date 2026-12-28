@@ -71,6 +71,21 @@ impl DbKnownSourcePort {
     }
   }
 
+  /// Whether the port is offered to users. Unlisted ports keep working for
+  /// source ports which already use them.
+  pub fn is_listed(&self) -> bool {
+    match self {
+      Self::GZDoom => false,
+      Self::EternityEngine => true,
+      Self::ChocolateDoom => true,
+      Self::Dsda => true,
+      Self::Helion => true,
+      Self::Woof => true,
+      Self::Zandronum => true,
+      Self::UZDoom => true,
+    }
+  }
+
   pub fn home_page_url(&self) -> &'static str {
     match self {
       Self::GZDoom => "https://zdoom.org/",
@@ -108,6 +123,7 @@ impl DbKnownSourcePort {
       name: self.name().to_string(),
       supports_custom_config: self.supports_custom_config(),
       supports_save_dir: self.supports_save_dir(),
+      is_listed: self.is_listed(),
       home_page_url: self.home_page_url().to_string(),
       download_page_url: self.download_page_url().to_string(),
       example_command: [self.id().to_string()]
