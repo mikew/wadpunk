@@ -1,19 +1,17 @@
 import { useSuspenseQuery } from '@apollo/client/react'
-import {
-  ExitToApp,
-  Extension,
-  FolderOpen,
-  Refresh,
-  Settings,
-  Terminal,
-} from '@mui/icons-material'
+import ExitToApp from '@mui/icons-material/ExitToApp'
+import Extension from '@mui/icons-material/Extension'
+import FolderOpen from '@mui/icons-material/FolderOpen'
+import Refresh from '@mui/icons-material/Refresh'
+import Settings from '@mui/icons-material/Settings'
+import Terminal from '@mui/icons-material/Terminal'
 import { Divider, IconButton, ListItemIcon, Typography } from '@mui/material'
 import * as process from '@tauri-apps/plugin-process'
 
 import useOpenGamesFolder from '#src/games/useOpenGamesFolder'
-import { invalidateApolloCache } from '#src/graphql/graphqlClient'
+import useInvalidateApolloCache from '#src/graphql/useInvalidateApolloCache'
 import ChangeLanguage from '#src/i18n/ChangeLanguage'
-import { useI18nContext } from '#src/i18n/lib/i18nContext'
+import Translate from '#src/i18n/Translate'
 import modSetsActions from '#src/modSets/actions'
 import { EasyMenu, EasyMenuItem } from '#src/mui/EasyMenu'
 import { useRootDispatch } from '#src/redux/helpers'
@@ -23,9 +21,9 @@ import { GetAppInfoDocument } from './operations.generated'
 
 const AppCogMenu: React.FC = () => {
   const { openGamesFolder } = useOpenGamesFolder()
+  const { invalidateApolloCache } = useInvalidateApolloCache()
   const dispatch = useRootDispatch()
   const { data: appInfoData } = useSuspenseQuery(GetAppInfoDocument)
-  const { t } = useI18nContext()
 
   return (
     <EasyMenu
@@ -57,7 +55,7 @@ const AppCogMenu: React.FC = () => {
         <ListItemIcon>
           <Terminal fontSize="small" />
         </ListItemIcon>
-        {t('sourcePorts.title')}
+        <Translate scope="sourcePorts.title" />
       </EasyMenuItem>
 
       <EasyMenuItem
@@ -68,7 +66,7 @@ const AppCogMenu: React.FC = () => {
         <ListItemIcon>
           <Extension fontSize="small" />
         </ListItemIcon>
-        {t('modSets.title')}
+        <Translate scope="modSets.title" />
       </EasyMenuItem>
 
       <EasyMenuItem
@@ -79,7 +77,7 @@ const AppCogMenu: React.FC = () => {
         <ListItemIcon>
           <FolderOpen fontSize="small" />
         </ListItemIcon>
-        {t('games.actions.openGamesFolder')}
+        <Translate scope="games.actions.openGamesFolder" />
       </EasyMenuItem>
 
       <Divider />
@@ -92,7 +90,7 @@ const AppCogMenu: React.FC = () => {
         <ListItemIcon>
           <Refresh fontSize="small" />
         </ListItemIcon>
-        {t('app.actions.reload')}
+        <Translate scope="app.actions.reload" />
       </EasyMenuItem>
 
       <Divider />
@@ -105,7 +103,7 @@ const AppCogMenu: React.FC = () => {
         <ListItemIcon>
           <ExitToApp fontSize="small" />
         </ListItemIcon>
-        {t('app.actions.exit')}
+        <Translate scope="app.actions.exit" />
       </EasyMenuItem>
 
       <Divider />
@@ -119,10 +117,13 @@ const AppCogMenu: React.FC = () => {
           textAlign: 'center',
         }}
       >
-        {t('app.nameAndVersion', {
-          name: appInfoData.getAppInfo.name,
-          version: appInfoData.getAppInfo.version,
-        })}
+        <Translate
+          scope="app.nameAndVersion"
+          options={{
+            name: appInfoData.getAppInfo.name,
+            version: appInfoData.getAppInfo.version,
+          }}
+        />
       </Typography>
     </EasyMenu>
   )

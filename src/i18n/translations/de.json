@@ -17,13 +17,19 @@
       "exit": "Beenden"
     },
 
-    "nameAndVersion": "{{name}} v{{version}}"
+    "nameAndVersion": "{{name}} v{{version}}",
+
+    "errorBoundary": {
+      "title": "Etwas ist schiefgelaufen",
+      "reload": "App neu laden"
+    }
   },
 
   "games": {
     "actions": {
       "openGamesFolder": "Spieleordner öffnen",
       "openGameFolder": "Ordner öffnen",
+      "launchWith": "Starten mit <code>WADPunk launch-game \"{{id}}\"</code>",
       "start": "Spielen",
       "dropToImport": "Hier ablegen, um Spiele zu importieren ..."
     },
@@ -113,6 +119,7 @@
     "notifications": {
       "startError": "Beim Ausführen des Spiels ist etwas schiefgelaufen",
       "unknownError": "Unbekannter Fehler",
+      "importError": "Import von {{name}} fehlgeschlagen: {{message}}",
       "openGamesFolderError": "Ordner konnte nicht geöffnet werden"
     }
   },

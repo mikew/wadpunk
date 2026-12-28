@@ -1,5 +1,7 @@
 import { useMutation } from '@apollo/client/react'
-import { Add, Download, Star } from '@mui/icons-material'
+import Add from '@mui/icons-material/Add'
+import Download from '@mui/icons-material/Download'
+import Star from '@mui/icons-material/Star'
 import {
   Box,
   Button,
@@ -16,8 +18,8 @@ import {
 import { useMemo, useRef } from 'react'
 import type { UseFormReturn } from 'react-hook-form'
 
-import { invalidateApolloQuery } from '#src/graphql/graphqlClient'
-import { useI18nContext } from '#src/i18n/lib/i18nContext'
+import useInvalidateApolloCache from '#src/graphql/useInvalidateApolloCache'
+import Translate from '#src/i18n/Translate'
 import basename from '#src/lib/basename'
 import { useConfirmDialog } from '#src/lib/ConfirmDialog'
 import DelayedOnCloseDialog, {
@@ -41,6 +43,7 @@ const SourcePortsDialog: React.FC = () => {
     useSourcePortsContext()
   const isOpen = useRootSelector((state) => state.sourcePorts.isDialogOpen)
   const dispatch = useRootDispatch()
+  const { invalidateApolloQuery } = useInvalidateApolloCache()
   const [createSourcePort] = useMutation(CreateSourcePortDocument)
   const [updateSourcePort] = useMutation(UpdateSourcePortDocument)
   const [deleteSourcePort] = useMutation(DeleteSourcePortDocument)
@@ -51,7 +54,6 @@ const SourcePortsDialog: React.FC = () => {
   const { confirm } = useConfirmDialog()
   const formRef = useRef<UseFormReturn<AddSourcePortFormValues> | null>(null)
 
-  const { t } = useI18nContext()
   const isAddingNew = selectedId === '-1'
 
   const tauriFileDrop = useTauriFileDrop(async (event) => {
@@ -77,7 +79,7 @@ const SourcePortsDialog: React.FC = () => {
         }}
       >
         <DelayedOnCloseDialogTitleWithCloseIcon>
-          {t('sourcePorts.title')}
+          <Translate scope="sourcePorts.title" />
         </DelayedOnCloseDialogTitleWithCloseIcon>
 
         <DialogContent>
@@ -95,7 +97,13 @@ const SourcePortsDialog: React.FC = () => {
                     }}
                     selected={isAddingNew}
                   >
-                    <ListItemText primary={<strong>{t('sourcePorts.addNew')}</strong>} />
+                    <ListItemText
+                      primary={
+                        <strong>
+                          <Translate scope="sourcePorts.addNew" />
+                        </strong>
+                      }
+                    />
                     <Add />
                   </ListItemButton>
                 </ListItem>
@@ -157,9 +165,12 @@ const SourcePortsDialog: React.FC = () => {
                     dispatch(actions.toggleKnownSourcePortsDialog())
                   }}
                 >
-                  {t('sourcePorts.downloadWithLabel', {
-                    name: starterSourcePort.name,
-                  })}
+                  <Translate
+                    scope="sourcePorts.downloadWithLabel"
+                    options={{
+                      name: starterSourcePort.name,
+                    }}
+                  />
                 </Button>
               </Box>
             </Box>
@@ -231,9 +242,13 @@ const SourcePortsDialog: React.FC = () => {
                 onDeleteClick={async () => {
                   if (
                     await confirm({
-                      title: t('sourcePorts.confirmDelete.title'),
-                      message: t('sourcePorts.confirmDelete.message'),
-                      confirmLabel: t('shared.delete'),
+                      title: (
+                        <Translate scope="sourcePorts.confirmDelete.title" />
+                      ),
+                      message: (
+                        <Translate scope="sourcePorts.confirmDelete.message" />
+                      ),
+                      confirmLabel: <Translate scope="shared.delete" />,
                     })
                   ) {
                     await deleteSourcePort({
@@ -250,7 +265,9 @@ const SourcePortsDialog: React.FC = () => {
       </DelayedOnCloseDialog>
 
       <Dialog open={Boolean(isOpen && tauriFileDrop.isDraggingOver)}>
-        <DialogContent>{t('sourcePorts.actions.dropToImport')}</DialogContent>
+        <DialogContent>
+          <Translate scope="sourcePorts.actions.dropToImport" />
+        </DialogContent>
       </Dialog>
     </>
   )
