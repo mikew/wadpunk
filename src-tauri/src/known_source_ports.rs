@@ -72,6 +72,19 @@ impl DbKnownSourcePort {
     }
   }
 
+  pub fn is_listed(&self) -> bool {
+    match self {
+      Self::GZDoom => false,
+      Self::EternityEngine => true,
+      Self::ChocolateDoom => true,
+      Self::DSDA => true,
+      Self::Helion => true,
+      Self::Woof => true,
+      Self::Zandronum => true,
+      Self::UZDoom => true,
+    }
+  }
+
   pub fn home_page_url(&self) -> String {
     match self {
       Self::GZDoom => "https://zdoom.org/".to_string(),
@@ -109,6 +122,7 @@ impl DbKnownSourcePort {
       name: self.name(),
       supports_custom_config: self.supports_custom_config(),
       supports_save_dir: self.supports_save_dir(),
+      is_listed: self.is_listed(),
       home_page_url: self.home_page_url(),
       download_page_url: self.download_page_url(),
       example_command: self.build_command(&BuildCommandArgs {

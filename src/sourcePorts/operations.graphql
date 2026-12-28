@@ -12,6 +12,7 @@ fragment KnownSourcePortCardFields on KnownSourcePort {
   download_page_url
   supports_custom_config
   supports_save_dir
+  is_listed
   example_command
 }
 

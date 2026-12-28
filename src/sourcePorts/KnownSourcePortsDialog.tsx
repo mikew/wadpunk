@@ -58,6 +58,10 @@ const KnownSourcePortsDialog: React.FC = () => {
 
       <DialogContent>
         {knownSourcePorts.map((x) => {
+          if (!x.is_listed) {
+            return null
+          }
+
           return (
             <KnownSourcePortCard
               key={x.id}

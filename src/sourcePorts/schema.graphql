@@ -10,6 +10,7 @@ type KnownSourcePort {
   name: String!
   supports_custom_config: Boolean!
   supports_save_dir: Boolean!
+  is_listed: Boolean!
   example_command: [String!]!
   home_page_url: String!
   download_page_url: String!
